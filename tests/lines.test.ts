@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import { numberedLines } from '../src/lines';
 
 test('one block per line, with empty lines kept', () => {

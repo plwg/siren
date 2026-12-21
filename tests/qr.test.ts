@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test';
+
 import jsQR from 'jsqr';
+
 import { encodeDiagram } from '../src/hash';
 import { qrCode } from '../src/qr';
 

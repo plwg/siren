@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import { highlighter, loadHighlighter } from '../src/highlight';
 import { renderMarkdown } from '../src/markdown';
 

@@ -1,4 +1,5 @@
 import { deflateSync, Inflate, strFromU8, strToU8 } from 'fflate';
+
 import type { EditorMode } from './mode';
 
 // The diagram lives in the URL after `#`, so a link carries it anywhere and no server sees it.

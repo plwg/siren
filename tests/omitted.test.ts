@@ -1,21 +1,23 @@
-import { expect, describe as group, test } from 'bun:test';
+import { describe as group, expect, test } from 'bun:test';
+
 import { render } from 'pele';
+
 import { describe, IconTracker, omitForFile } from '../src/omitted';
 
 // Draws the text and passes the result on as Siren does, with the icon names Pele asked for.
-const omit = async (text: string) => {
+const omit = (text: string) => {
   const icons = new IconTracker();
   const { svg } = render(text, { icons: icons.resolve });
   return { drawn: svg, ...omitForFile(svg, icons.take()) };
 };
 
 group('images', () => {
-  test('each image becomes a dashed box of the same size, and nothing remote remains', async () => {
+  test('each image becomes a dashed box of the same size, and nothing remote remains', () => {
     const {
       drawn,
       svg: out,
       omitted,
-    } = await omit(
+    } = omit(
       'flowchart LR\n  A@{ img: "https://example.org/a.png", label: "A", w: 60, h: 40 }\n  B@{ img: "/b.png", label: "B", w: 30, h: 30 } --> A',
     );
     expect(drawn).toContain('<image');
@@ -25,23 +27,20 @@ group('images', () => {
     expect(out).not.toContain('/b.png');
     const doc = new DOMParser().parseFromString(out, 'image/svg+xml');
     const boxes = [...doc.querySelectorAll('g.siren-omitted > rect')];
-    expect(boxes.map((r) => [r.getAttribute('width'), r.getAttribute('height')])).toEqual(
-      expect.arrayContaining([
-        ['60', '40'],
-        ['30', '30'],
-      ]),
-    );
+    const sizes = boxes.map((r) => [r.getAttribute('width'), r.getAttribute('height')]);
+    expect(sizes).toContainEqual(['60', '40']);
+    expect(sizes).toContainEqual(['30', '30']);
   });
 
-  test('a diagram without images is unchanged apart from serialization', async () => {
-    const { omitted } = await omit('flowchart LR\n  A --> B');
+  test('a diagram without images is unchanged apart from serialization', () => {
+    const { omitted } = omit('flowchart LR\n  A --> B');
     expect(omitted).toEqual({ images: 0, icons: [] });
   });
 });
 
 group('icons', () => {
-  test('icons with no drawing are named, and those with a slot get a placeholder', async () => {
-    const { svg, omitted } = await omit(
+  test('icons with no drawing are named, and those with a slot get a placeholder', () => {
+    const { svg, omitted } = omit(
       'flowchart LR\n  A[fa:fa-car Car] --> B["fab:fa-github Repo"]\n  C@{ icon: "fa:user", label: "User" }',
     );
     expect(omitted.icons).toEqual(['fa:fa-car', 'fab:fa-github', 'fa:user']);
@@ -49,8 +48,8 @@ group('icons', () => {
     for (const slot of doc.querySelectorAll('svg.pele-icon')) expect(slot.querySelector('rect')).not.toBeNull();
   });
 
-  test("icons Pele draws itself aren't reported", async () => {
-    const { omitted } = await omit(
+  test("icons Pele draws itself aren't reported", () => {
+    const { omitted } = omit(
       'architecture-beta\n  group api(cloud)[API]\n  service db(database)[Database] in api\n  service s(logos:aws-s3)[S3] in api',
     );
     expect(omitted.icons).toEqual(['logos:aws-s3']);

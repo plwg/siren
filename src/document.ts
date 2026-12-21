@@ -1,6 +1,7 @@
-import { type Mounted, type MountOptions, mount } from 'pele/lazy';
+import { mount, type Mounted, type MountOptions } from 'pele/lazy';
+
 import { type Block, renderMarkdown } from './markdown';
-import { IconTracker, type Omitted, omitForPage } from './omitted';
+import { IconTracker, omitForPage, type Omitted } from './omitted';
 import { initToc } from './toc';
 
 // Draws a Markdown document into the page, with a Pele drawing for each ```mermaid block. Text is

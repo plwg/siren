@@ -7,6 +7,7 @@
 //   bun scripts/check-csp.ts --write    update the hash in the source pages
 
 import { createHash } from 'node:crypto';
+
 import { Glob } from 'bun';
 
 const SOURCES = ['index.html', 'about/index.html'];

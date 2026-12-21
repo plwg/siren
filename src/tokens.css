@@ -35,7 +35,7 @@
 
   color-scheme: light;
 }
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   /* Deep (dark): deep water, never pure black, with the accent lifted for contrast. */
   --bg: #0e1416;
   --panel: #131c1f;
@@ -61,7 +61,7 @@
   --code-deletion: #f28b82;
   color-scheme: dark;
 }
-:root[data-theme="contrast"] {
+:root[data-theme='contrast'] {
   /* Lighthouse (high contrast): black and white with one beam of yellow, heavier strokes. */
   --bg: #000000;
   --panel: #000000;

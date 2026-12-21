@@ -10,6 +10,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname, relative } from 'node:path';
+
 import { Glob } from 'bun';
 
 mkdirSync('dist/fonts', { recursive: true });

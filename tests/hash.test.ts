@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
+
 import { deflateSync } from 'fflate';
+
 import { decodeDiagram, decodeLink, encodeDiagram } from '../src/hash';
 
 const SAMPLE = `flowchart TD

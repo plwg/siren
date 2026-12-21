@@ -1,5 +1,6 @@
 import { Marked, type Token } from 'marked';
 import markedFootnote from 'marked-footnote';
+
 import { highlighter } from './highlight';
 
 // Markdown documents, which may hold ```mermaid blocks. Like diagrams, they arrive in links anyone
@@ -97,7 +98,9 @@ function headingTarget(fragment: string): string | null {
   let decoded = fragment;
   try {
     decoded = decodeURIComponent(fragment);
-  } catch {}
+  } catch {
+    // A malformed escape: match the fragment as written.
+  }
   return decoded ? HEADING_PREFIX + decoded.toLowerCase() : null;
 }
 
@@ -123,7 +126,9 @@ export function documentTitle(text: string): string {
   const lines = text.split('\n').map((l) => l.trim());
   const heading = lines.find((l) => /^#{1,6}\s/.test(l))?.replace(/^#+\s+|\s+#+$/g, '');
   const first = heading ?? lines.find((l) => l && l !== '---' && !l.startsWith('```')) ?? '';
-  return first.replace(/[*_`~]+|^[>\-+]\s+|\[([^\]]*)\]\([^)]*\)/g, (_m, link) => link ?? '').trim();
+  return first
+    .replace(/[*_`~]+|^[>\-+]\s+|\[([^\]]*)\]\([^)]*\)/g, (_m, link: string | undefined) => link ?? '')
+    .trim();
 }
 
 /** The document as HTML, with an empty slot for each Mermaid block. */

@@ -1,4 +1,4 @@
-import { type DiagramType, detectType, load, registered } from 'pele/lazy';
+import { detectType, type DiagramType, load, registered } from 'pele/lazy';
 
 // Each Mermaid diagram type's code is fetched only when needed, so the first diagram draws without
 // waiting for the other thirty-odd types. The rest are fetched once the page is idle, so Siren

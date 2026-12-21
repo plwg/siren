@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test';
+
 import { type DiagramType, render } from 'pele';
+
 import { renderMarkdown } from '../src/markdown';
 import { TEMPLATES } from '../src/templates';
 
@@ -41,7 +43,7 @@ const TYPES: Record<Exclude<DiagramType, 'info'>, true> = {
 };
 
 for (const { name, text, mode } of TEMPLATES) {
-  test(`the ${name} example draws`, async () => {
+  test(`the ${name} example draws`, () => {
     // A document draws if its diagrams do.
     const diagrams = mode === 'markdown' ? renderMarkdown(text).blocks.map((b) => b.text) : [text];
     expect(diagrams.length).toBeGreaterThan(0);

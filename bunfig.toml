@@ -1,3 +1,14 @@
 [test]
 # DOM APIs (DOMParser, XMLSerializer) for code that works on drawings.
 preload = ["./tests/setup.ts"]
+
+[fmt]
+printWidth = 120
+singleQuote = true
+sortImports = true
+sortPackageJson = true
+# The pages are hand-laid-out, and the inline theme script must stay byte-identical to its CSP hash.
+ignorePatterns = ["index.html", "about/index.html"]
+
+[lint]
+typeAware = true

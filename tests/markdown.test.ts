@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import { titleOf } from '../src/library';
 import { documentTitle, renderMarkdown, safeHref, sectionsOnly, slug } from '../src/markdown';
 

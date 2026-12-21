@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import { unfence } from '../src/editor';
 
 test('a pasted ```mermaid block loses its fences', () => {

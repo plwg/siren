@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import { outline } from '../src/toc';
 
 test('levels count from the shallowest heading present', () => {

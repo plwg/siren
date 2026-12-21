@@ -22,24 +22,25 @@ export interface Entry {
 
 export const modeOf = (entry: Entry): EditorMode => (entry.mode === 'markdown' ? 'markdown' : 'mermaid');
 
+const isEntry = (e: unknown): e is Entry => {
+  if (typeof e !== 'object' || e === null) return false;
+  const { id, text, at, mode } = e as Record<string, unknown>;
+  return (
+    typeof id === 'string' &&
+    typeof text === 'string' &&
+    text.length <= MAX_TEXT &&
+    typeof at === 'number' &&
+    Number.isFinite(at) &&
+    (mode === undefined || mode === 'mermaid' || mode === 'markdown')
+  );
+};
+
 /** Saved entries, keeping only well-formed ones. */
 export function parseEntries(raw: string | null): Entry[] {
   try {
     const value: unknown = JSON.parse(raw ?? '[]');
     if (!Array.isArray(value)) return [];
-    return value
-      .filter(
-        (e): e is Entry =>
-          typeof e === 'object' &&
-          e !== null &&
-          typeof e.id === 'string' &&
-          typeof e.text === 'string' &&
-          e.text.length <= MAX_TEXT &&
-          typeof e.at === 'number' &&
-          Number.isFinite(e.at) &&
-          (e.mode === undefined || e.mode === 'mermaid' || e.mode === 'markdown'),
-      )
-      .slice(0, MAX_ENTRIES);
+    return value.filter(isEntry).slice(0, MAX_ENTRIES);
   } catch {
     return [];
   }
@@ -254,7 +255,7 @@ export function initLibrary(
     show();
   });
   menu.addEventListener('beforetoggle', (event) => {
-    if ((event as ToggleEvent).newState === 'open') show();
+    if (event.newState === 'open') show();
   });
 
   return {
