@@ -1,4 +1,5 @@
-import { type Mounted, type MountOptions, mount } from 'pele/lazy';
+import { mount, type Mounted, type MountOptions } from 'pele/lazy';
+
 import { everyLoaded, loadRest, loadTypes, missing } from './diagrams';
 import { type DocumentReport, type DocumentView, initDocument } from './document';
 import { initEditor, replaceText } from './editor';
@@ -12,7 +13,7 @@ import { guardLinks } from './links';
 import { documentTitle, renderMarkdown } from './markdown';
 import { exportOptions, initMenu } from './menu';
 import { type EditorMode, noun } from './mode';
-import { describe, IconTracker, type Omitted, omitForPage } from './omitted';
+import { describe, IconTracker, omitForPage, type Omitted } from './omitted';
 import { qrCode } from './qr';
 import { initScrollSync } from './scrollsync';
 import { initSplit } from './split';
@@ -346,7 +347,7 @@ const qrBox = byId('qr-code');
 const qrNote = byId('qr-note');
 const qrDownload = byId<HTMLButtonElement>('qr-download');
 let qrShown: { svg: string; size: number } | null = null;
-const showQr = async (): Promise<void> => {
+const showQr = (): void => {
   const view = (document.querySelector('input[name="qr-kind"]:checked') as HTMLInputElement).value === 'view';
   const url = link(view);
   const qr = qrCode(url);
@@ -363,18 +364,19 @@ const showQr = async (): Promise<void> => {
   const opens = view ? `Opens the ${what} on its own.` : `Opens the ${what} in the editor.`;
   qrNote.textContent = qr.size > 100 ? `${opens} It's a dense code: hold the phone close and steady.` : opens;
 };
-action('qr-open', async () => {
+action('qr-open', () => {
   qrDialog.showModal();
-  await showQr();
+  showQr();
 });
 for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="qr-kind"]')) {
-  radio.addEventListener('change', () => void showQr());
+  radio.addEventListener('change', showQr);
 }
-qrDownload.addEventListener('click', async () => {
+const downloadQr = async (): Promise<void> => {
   if (!qrShown) return;
   const side = qrShown.size * 8;
   download(await svgToPng({ svg: qrShown.svg, width: side, height: side }, 1), 'siren-qr.png');
-});
+};
+qrDownload.addEventListener('click', () => void downloadQr());
 action('download-svg', async () => {
   const result = await exported();
   if (result) download(new Blob([result.svg], { type: 'image/svg+xml' }), 'diagram.svg');
@@ -413,7 +415,7 @@ window.addEventListener('afterprint', () => {
 const MAX_FILE = 200_000;
 const filePicker = byId<HTMLInputElement>('open-file-input');
 action('open-file', () => filePicker.click());
-filePicker.addEventListener('change', async () => {
+const openFile = async (): Promise<void> => {
   const file = filePicker.files?.[0];
   filePicker.value = '';
   if (!file) return;
@@ -431,7 +433,8 @@ filePicker.addEventListener('change', async () => {
   const kept = library.opening();
   replaceText(source, text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'));
   flash(`Opened ${file.name}.${kept ? ' Your previous document is in Recent.' : ''}`);
-});
+};
+filePicker.addEventListener('change', () => void openFile());
 action('download-md', () => {
   const file = docName()
     .replace(/[^\p{L}\p{N}]+/gu, '-')

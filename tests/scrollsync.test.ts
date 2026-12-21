@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import { renderMarkdown } from '../src/markdown';
 import { interpolate, pairs } from '../src/scrollsync';
 import { TEMPLATES } from '../src/templates';

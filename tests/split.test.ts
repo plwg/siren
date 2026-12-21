@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import { clampWidth, parseShare } from '../src/split';
 
 test('saved splits are read only when sensible', () => {

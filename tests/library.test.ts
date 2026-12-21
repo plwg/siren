@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { ago, type Entry, modeOf, parseEntries, titleOf, upsert } from '../src/library';
 import { TEMPLATES } from '../src/templates';
 

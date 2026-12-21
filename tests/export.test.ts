@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import { DEFAULT_EXPORT, exportSvg } from '../src/export';
 
 const SOURCE =

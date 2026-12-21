@@ -1,4 +1,5 @@
 import { renderAsync } from 'pele/lazy';
+
 import { IconTracker, omitForFile } from './omitted';
 
 // Exports are for pasting into documents and slides, so they ignore the editor theme. They are

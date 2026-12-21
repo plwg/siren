@@ -35,12 +35,12 @@ export function initMenu(): { close: () => void } {
 
   // Hang the menu just below its button, wherever the header has wrapped to.
   menu.addEventListener('beforetoggle', (event) => {
-    if ((event as ToggleEvent).newState === 'open') {
+    if (event.newState === 'open') {
       menu.style.setProperty('--menu-top', `${button.getBoundingClientRect().bottom + 6}px`);
     }
   });
   menu.addEventListener('toggle', (event) => {
-    button.setAttribute('aria-expanded', String((event as ToggleEvent).newState === 'open'));
+    button.setAttribute('aria-expanded', String(event.newState === 'open'));
   });
 
   for (const key of KEYS) {

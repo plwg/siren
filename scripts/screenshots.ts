@@ -3,6 +3,7 @@
 // Needs Chromium for Playwright once: `bunx playwright-core install chromium`.
 
 import { chromium } from 'playwright-core';
+
 import { encodeDiagram } from '../src/hash';
 import type { EditorMode } from '../src/mode';
 import { TEMPLATES } from '../src/templates';
@@ -55,7 +56,7 @@ try {
   }
 } catch (error) {
   await browser.close();
-  server.stop();
+  await server.stop();
   throw error;
 }
 
@@ -87,7 +88,7 @@ try {
   console.log('public/apple-touch-icon.png');
 }
 await browser.close();
-server.stop();
+await server.stop();
 
 if (errors.length) {
   console.error(errors.join('\n'));
